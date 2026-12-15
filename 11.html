@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <style>
+        body{
+            background: rebeccapurple;
+            font-size: 25px;
+            color: darkorange;
+        }
+      .card img{
+           width: 215px;
+
+        }
+      .card{
+          width: 255px;
+          background: #ffd6a5;
+          border-radius: 25px;
+          padding: 13px;
+          transition: 0.5s;
+      }
+      .card:hover{
+          transform: translate(0px, -10px);
+          box-shadow: 10px 10px 15px black;
+      }
+      .card1 img{
+          width: 215px
+      }
+      .card1{
+          width: 255px;
+          background: #caffbf;
+          border-radius:25px ;
+          padding: 13px;
+          transition: 0.5s;
+
+      }
+      .card1:hover{
+          transform: translate(0px, -10px);
+          box-shadow: 10px 10px 15px black;
+      }
+      .card2 img{
+          width: 215px;
+      }
+      .card2{
+          width: 255px;
+          background: #bdb2ff;
+          border-radius: 25px;
+          padding: 13px;
+          transition: 0.5s;
+      }
+      .card2:hover{
+          transform: translate(0px, -10px);
+          box-shadow: 10px 10px 15px black;
+      }
+      .shop{
+          display: flex;
+          justify-content: space-between;
+      }
+a {
+    color: inherit;      /* текст берёт цвет карточки, а не синий */
+    text-decoration: none;  /* убирает подчёркивание */
+}
+.shop a {
+    display: block;    /* ссылка перестаёт быть строчной и занимает свой слот как положено */
+}
+
+.card {
+    height: 100%;      /* карточка растягивается на всю высоту ссылки */
+}
+
+.fish{
+    display: flex;
+    justify-content: center;
+    color: gold;
+    background: #bdb2ff;
+}
+.utka{
+    display: flex;
+    justify-content: center;
+    color: black;
+    font-size: 18px
+}
+.liop{
+    display: flex;
+    justify-content: center;
+}
+    </style>
+</head>
+<body>
+<div class="shop">
+<a href="12.html">
+    <div class="card">
+        <img src="pylesos.jpg" id="cmo">
+        <h1>пылесос</h1>
+        <h2>2999 rub</h2>
+    </div>
+</a>
+
+<a href="13.html">
+<div class="card1">
+    <img src="kniga.jpg">
+    <h1>book</h1>
+    <h2>200 rub</h2>
+</div>
+</a>
+    <a href="14.html">
+<div class="card2">
+    <img src="burmalda.jpg">
+    <h1>nayshniki</h1>
+    <h2>5000 rub</h2>
+    </div>
+    </a>
+</div>
+<h3 class="fish">приобретите товар кликнув на него</h3>
+<p class="utka">спасибо что используете наш сайт</p>
+<script>
+
+</script>
+</body>
+</html>

@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <style>
+        body{
+            background: #bdb2ff;
+            font-size: 25px;
+            font-family: "Arial Narrow", sans-serif;
+
+        }
+        .in{
+            display: flex;
+            justify-content: center ;
+            background: #caffbf
+
+        }
+        .ir{
+            display: flex;
+            justify-content: center;
+            background: #caffbf;
+        }
+        .lon{
+            display: flex;
+            justify-content: left;
+
+            max-width: 100%;
+        }
+         img{
+            display: flex;
+            justify-content: left;
+             max-width: 400px;
+             box-shadow: 0 0 24px 4px limegreen;
+        }
+        .lin{
+            display: flex;
+            justify-content: left;
+        }
+        .kol{
+            display: flex;
+            justify-content: left;
+        }
+        .lou{
+            display: flex;
+            justify-content: center;
+        }
+        #reviews{
+            display: none;
+            background: #eeeeee;
+            color: #666666;
+            font-size: 12px;
+            max-width: 250px;
+        }
+        #gop{
+            position: absolute; top:0 ; right: 0;
+            background: antiquewhite;
+            width: 250px;
+            min-height: 300px;
+            font-family: "Arial", sans-serif;
+        }
+        #gop button{
+            width: 190px;
+            min-height: 40px;
+            margin-top: 20px;
+            font-family: "Arial", sans-serif;
+        }
+    </style>
+</head>
+<body>
+<div class="lon">
+    <img src="kniga.jpg">
+    <h1>книги</h1>
+</div>
+<h2 class="lin">200 руб</h2>
+
+<input type="text" id="card" placeholder="введите карту" class="in">
+<div class="kol">
+    <input type="radio" id="sber" name="sber" value="сбербанк">
+    <label for="sber">сбербанк</label>
+    <input type="radio" id="tbank" name="sber" value="тбанк">
+    <label for="tbank">тбанк</label>
+</div>
+    <button id="buy" class="ir">Оформить заказ </button>
+<button id="topup" class="lou">Пополнить</button>
+<div id="reviews" class="lop">
+    <h3>хорошие книги 5 звезды  </h3>
+    <h4>плохая 1 звезда</h4>
+    <h5>все прекрасно  5 звезд</h5>
+</div>
+<button id="showreviews">посмотреть отзывы</button>
+<form id="gop">
+    <fieldset>
+        <legend>отзыв</legend>
+        <label>ваш отзыв</label>
+        <input placeholder="впишите отзыв">
+        <select>
+            <input type="radio" value="1" name="p" id="p">
+            <label for="p"> 1</label>
+            <input type="radio" value="2" name="p" id="t">
+            <label for="t"> 2</label>
+            <input type="radio" value="3" name="p" id="r">
+            <label for="r"> 3</label>
+            <input type="radio" value="4" name="p" id="m">
+            <label for="m"> 4</label>
+            <input type="radio" value="5" name="p" id="l">
+            <label for="l"> 5</label>
+
+        </select>
+        <button id="klin" >отправить отзыв</button>
+    </fieldset>
+</form>
+<p id="spasibo" style="display: none">Спасибо за отзыв!</p>
+
+   <script>
+
+       let otvet = document.getElementById("spasibo");
+    let klin = document.getElementById("klin");
+
+    klin.onclick = function() {
+        alert("спасибо за отзыв")
+    };
+
+
+       let reviews = document.getElementById("reviews");
+let showreviews = document.getElementById("showreviews");
+
+showreviews.onclick = function() {
+    if (reviews.style.display !== "block") {
+        reviews.style.display = "block";
+    } else {
+        reviews.style.display = "none";
+    }
+};
+    // 1. Кошелёк: читаем из "тетрадки" браузера
+    let money = Number(localStorage.getItem("money"));
+
+    if (localStorage.getItem("money") === null) {
+        money = 0;
+    }
+
+    // 2. Находим поле, кнопку заказа и кнопку пополнения
+    let input = document.getElementById("card");
+    let button = document.getElementById("buy");
+    let topup = document.getElementById("topup");
+
+    // 3. Кнопка "Пополнить": спросить и прибавить
+    topup.onclick = function() {
+        let answer = prompt("сколько добавить?");
+        let было = Number(localStorage.getItem("money"));
+        let станет = было + Number(answer);
+        localStorage.setItem("money", станет);
+    };
+
+    // 4. Кнопка "Оформить заказ": две проверки
+    button.onclick = function() {
+        if (input.value.length < 3) {
+            alert("не введен код");
+        } else if (money < 2999) {
+            alert("нету денег");
+        } else {
+            alert("покупка успешна!");
+        }
+    };
+</script>
+
+
+
+
+
+</body>
+</html>
